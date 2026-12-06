@@ -98,3 +98,57 @@ source /opt/ros/noetic/setup.bash
 source ~/Weaver_Robot/weaver_ws/devel/setup.bash
 roslaunch apriltag_coppelia_bridge april_tag_system.launch
 ```
+
+## 7. Tópicos ROS
+
+| Tópico | Tipo | Descrição |
+|---|---|---|
+| `/camera/image_raw` | `sensor_msgs/Image` | Imagem publicada pela câmera |
+| `/camera/camera_info` | `sensor_msgs/CameraInfo` | Parâmetros de calibração da câmera |
+| `/tag_detections` | `apriltag_ros/AprilTagDetectionArray` | Detecções do AprilTag |
+| `/tag_pose_string` | `std_msgs/String` | Matriz de transformação publicada para o CoppeliaSim |
+
+## 8. Matriz de transformação
+
+A pose do marcador AprilTag é representada por uma matriz homogênea:
+
+\[
+T_{camera}^{tag} =
+\begin{bmatrix}
+r_{11} & r_{12} & r_{13} & t_x \\
+r_{21} & r_{22} & r_{23} & t_y \\
+r_{31} & r_{32} & r_{33} & t_z \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+\]
+
+A matriz contém a orientação e a posição do marcador em relação ao referencial da câmera.
+
+A ponte Python converte o quaternion recebido do `apriltag_ros` em uma matriz de rotação e publica o resultado no tópico `/tag_pose_string`. O script Lua recebe a mensagem e apresenta a matriz no console do CoppeliaSim.
+
+## 9. Estado atual e próximas etapas
+
+### Implementado
+
+- Simulação do manipulador UR5 no CoppeliaSim.
+- Publicação de imagens da câmera virtual via ROS.
+- Publicação das informações de calibração da câmera.
+- Detecção do marcador AprilTag pelo `apriltag_ros`.
+- Estimativa da pose do marcador em relação à câmera.
+- Conversão da pose em matriz de transformação homogênea.
+- Comunicação da matriz entre ROS e CoppeliaSim.
+
+### Próximas etapas
+
+- Detecção dos pontos de ancoragem utilizando OpenCV.
+- Estimativa das coordenadas métricas dos pontos a partir da referência AprilTag.
+- Integração das coordenadas com o algoritmo Weaver.
+- Adaptação dos scripts de trajetória no CoppeliaSim.
+- Avaliação dos movimentos do UR5 e verificação de colisões.
+
+## 10. Referências
+
+- AprilTag: https://april.eecs.umich.edu/software/apriltag
+- ROS Noetic: https://wiki.ros.org/noetic
+- CoppeliaSim: https://manual.coppeliarobotics.com
+- OpenCV – Hough Circle Transform: https://docs.opencv.org/3.0.0/d4/d70/tutorial_hough_circle.html
