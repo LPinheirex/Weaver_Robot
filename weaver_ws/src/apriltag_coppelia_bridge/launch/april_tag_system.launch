@@ -16,5 +16,22 @@
         <param name="output_topic" value="/tag_pose_string"/>
 
     </node>
+    <!-- Detector de circulos dos pinos -->
+    <node
+        pkg="apriltag_coppelia_bridge"
+        type="hough_circle_detector.py"
+        name="hough_circle_detector"
+        output="screen"
+    />
+    <!-- Transformacao das coordenadas dos alfinetes -->
+    <node
+        pkg="apriltag_coppelia_bridge"
+        type="pin_coordinate_transform.py"
+        name="pin_coordinate_transform"
+        output="screen">
 
+        <param name="pin_plane_offset" value="0.010"/>
+        <param name="camera_frame" value="camera_optical_frame"/>
+
+    </node>
 </launch>
