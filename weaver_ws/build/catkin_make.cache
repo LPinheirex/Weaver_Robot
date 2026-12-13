@@ -1,0 +1,2 @@
+apriltag_coppelia_bridge
+-DCATKIN_DEVEL_PREFIX=/home/tucss/weaver_ws/devel -DCMAKE_INSTALL_PREFIX=/home/tucss/weaver_ws/install -G Unix Makefiles
